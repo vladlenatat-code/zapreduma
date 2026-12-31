@@ -1,0 +1,2789 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>АЛЬФА &amp; ОМЕГА — Аджна</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&family=Manrope:wght@200;300;400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      /* Цветовая палитра */
+      --bg-void: #09060e;
+      --bg-edge: #06040a;
+      --bg-iris: #1a1128;
+      --glow-amethyst: rgba(146, 96, 214, 0.24);
+      --glow-core: rgba(168, 122, 232, 0.42);
+
+      --text-primary: #f5f2f9;
+      --text-secondary: #a89eb8;
+      --text-muted: #8f84a3;
+
+      --line-lavender: rgba(196, 174, 230, 0.34);
+      --line-lavender-soft: rgba(182, 158, 220, 0.2);
+      --btn-bg: rgba(20, 14, 30, 0.52);
+      --btn-border: rgba(186, 162, 224, 0.38);
+      --btn-glow: rgba(162, 124, 226, 0.22);
+
+      --dot-pearl: #faf7ff;
+
+      /* Типографика */
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-editorial-italic: 'Cormorant Garamond', Georgia, serif;
+      --tracking-brand: 0.34em;
+      --tracking-meta: 0.24em;
+      --tracking-btn: 0.22em;
+
+      /* Отступы и ритм */
+      --container-max: 440px;
+      --gutter-x: clamp(24px, 6vw, 40px);
+      --hero-pad-top: clamp(28px, 6.2dvh, 56px);
+      --hero-pad-bottom: clamp(18px, 3.6dvh, 34px);
+      --reveal-offset: 10px;
+      --reveal-duration: 1.05s;
+      --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-edge);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(
+          ellipse 78% 58% at 50% 44%,
+          var(--glow-amethyst) 0%,
+          rgba(38, 22, 64, 0.36) 42%,
+          rgba(9, 6, 14, 0.88) 74%,
+          var(--bg-edge) 100%
+        ),
+        linear-gradient(180deg, var(--bg-edge) 0%, var(--bg-iris) 48%, var(--bg-edge) 100%);
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Мягкое виньетирование по краям экрана */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(
+        circle at 50% 46%,
+        transparent 38%,
+        rgba(4, 2, 7, 0.55) 82%,
+        rgba(3, 2, 6, 0.92) 100%
+      );
+    }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding:
+        calc(var(--hero-pad-top) + env(safe-area-inset-top, 0px))
+        var(--gutter-x)
+        calc(var(--hero-pad-bottom) + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .hero__inner {
+      width: 100%;
+      max-width: var(--container-max);
+      min-height: calc(100dvh - var(--hero-pad-top) - var(--hero-pad-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(18px, 3dvh, 32px);
+    }
+
+    /* Название проекта */
+    .brand {
+      font-size: clamp(0.72rem, 2.5vw, 0.84rem);
+      font-weight: 300;
+      letter-spacing: var(--tracking-brand);
+      text-transform: uppercase;
+      color: var(--text-primary);
+      opacity: 0.92;
+      padding-left: var(--tracking-brand);
+    }
+
+    /* Центральная композиция */
+    .hero__center {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .geometry-wrap {
+      width: clamp(228px, 60vw, 296px);
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: clamp(22px, 4.2dvh, 42px);
+    }
+
+    .geometry-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+
+    /* Медленное непрерывное вращение орбит без смещения центра */
+    .orbit-rotator {
+      transform-origin: 180px 180px;
+      animation: slow-orbit-rotation 108s linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes slow-orbit-rotation {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Независимое дыхание прозрачности линий */
+    .ring-a {
+      animation: ring-fade-a 13s ease-in-out infinite;
+    }
+
+    .ring-b {
+      animation: ring-fade-b 17s ease-in-out infinite;
+    }
+
+    .orbit-1 {
+      animation: orbit-fade-1 15s ease-in-out infinite;
+    }
+
+    .orbit-2 {
+      animation: orbit-fade-2 19s ease-in-out infinite;
+    }
+
+    .orbit-3 {
+      animation: orbit-fade-3 14s ease-in-out infinite;
+    }
+
+    @keyframes ring-fade-a {
+      0%, 100% { opacity: 0.42; }
+      50% { opacity: 0.78; }
+    }
+
+    @keyframes ring-fade-b {
+      0%, 100% { opacity: 0.68; }
+      50% { opacity: 0.32; }
+    }
+
+    @keyframes orbit-fade-1 {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 0.46; }
+    }
+
+    @keyframes orbit-fade-2 {
+      0%, 100% { opacity: 0.52; }
+      50% { opacity: 0.86; }
+    }
+
+    @keyframes orbit-fade-3 {
+      0%, 100% { opacity: 0.84; }
+      50% { opacity: 0.48; }
+    }
+
+    /* Дыхание ореола и пульсация центральной точки */
+    .halo-outer {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: halo-breathe 6.2s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    .core-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: core-pulse 6.2s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes halo-breathe {
+      0%, 100% {
+        transform: scale(0.94);
+        opacity: 0.72;
+      }
+      50% {
+        transform: scale(1.12);
+        opacity: 1;
+      }
+    }
+
+    @keyframes core-pulse {
+      0%, 100% {
+        transform: scale(0.92);
+        opacity: 0.86;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 1;
+      }
+    }
+
+    /* Текстовые блоки */
+    .chakra-label {
+      font-size: clamp(0.68rem, 2.2vw, 0.78rem);
+      font-weight: 300;
+      letter-spacing: var(--tracking-meta);
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: clamp(10px, 1.8dvh, 16px);
+      padding-left: var(--tracking-meta);
+    }
+
+    .title {
+      font-size: clamp(2.85rem, 11.8vw, 4.35rem);
+      font-weight: 200;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      margin-bottom: clamp(20px, 3.6dvh, 34px);
+    }
+
+    .description {
+      font-size: clamp(0.96rem, 3.7vw, 1.12rem);
+      font-weight: 200;
+      line-height: 1.62;
+      color: var(--text-primary);
+      opacity: 0.9;
+      white-space: pre-line;
+      margin-bottom: clamp(20px, 3.4dvh, 32px);
+    }
+
+    .closing {
+      font-size: clamp(0.92rem, 3.5vw, 1.05rem);
+      font-weight: 200;
+      line-height: 1.62;
+      color: var(--text-secondary);
+      white-space: pre-line;
+    }
+
+    /* Нижняя часть: кнопка и индикатор прокрутки */
+    .hero__footer {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(18px, 3.2dvh, 28px);
+      padding-top: clamp(8px, 2dvh, 18px);
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 340px;
+      min-height: 54px;
+      padding: 14px 24px;
+      border-radius: 3px;
+      border: 1px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: clamp(0.76rem, 2.7vw, 0.86rem);
+      font-weight: 300;
+      letter-spacing: var(--tracking-btn);
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition:
+        border-color 0.35s ease,
+        background-color 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+    .cta-button:hover,
+    .cta-button:focus-visible {
+      border-color: rgba(212, 192, 242, 0.62);
+      background: rgba(34, 23, 52, 0.68);
+      box-shadow:
+        inset 0 0 22px var(--btn-glow),
+        0 0 24px rgba(136, 92, 206, 0.14);
+      outline: none;
+    }
+
+    .cta-button:active {
+      background: rgba(44, 30, 66, 0.76);
+      box-shadow: inset 0 0 28px rgba(176, 138, 240, 0.32);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: clamp(28px, 5dvh, 44px);
+      background: linear-gradient(
+        180deg,
+        rgba(205, 188, 232, 0.62) 0%,
+        rgba(205, 188, 232, 0.06) 100%
+      );
+      animation: scroll-line-fade 4.4s ease-in-out infinite;
+    }
+
+    @keyframes scroll-line-fade {
+      0%, 100% { opacity: 0.32; }
+      50% { opacity: 0.85; }
+    }
+
+    /* Последовательное проявление при загрузке */
+    .reveal {
+      opacity: 0;
+      transform: translateY(var(--reveal-offset));
+      transition:
+        opacity var(--reveal-duration) var(--reveal-ease),
+        transform var(--reveal-duration) var(--reveal-ease);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Планшеты и десктопы */
+    @media (min-width: 768px) {
+      :root {
+        --container-max: 540px;
+        --hero-pad-top: clamp(36px, 5.5vh, 64px);
+        --hero-pad-bottom: clamp(24px, 4vh, 44px);
+      }
+
+      .geometry-wrap {
+        width: clamp(268px, 28vw, 316px);
+      }
+
+      .cta-button {
+        max-width: 380px;
+      }
+    }
+
+    /* Короткие экраны: естественная вертикальная прокрутка */
+    @media (max-height: 680px) {
+      .hero,
+      .hero__inner {
+        min-height: auto;
+      }
+
+      .hero__inner {
+        gap: 28px;
+      }
+
+      .geometry-wrap {
+        width: 210px;
+        margin-bottom: 24px;
+      }
+    }
+
+    /* =====================================================================
+       ВТОРОЙ БЛОК: #about-session (уникальные имена и бесшовный переход)
+       ===================================================================== */
+    .ajna-nature {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: clamp(64px, 10dvh, 112px) 0 clamp(68px, 11dvh, 128px);
+      overflow-x: clip;
+      background:
+        radial-gradient(
+          ellipse 95% 58% at 78% 40%,
+          rgba(138, 86, 206, 0.22) 0%,
+          rgba(62, 34, 104, 0.16) 44%,
+          transparent 74%
+        ),
+        linear-gradient(
+          180deg,
+          transparent 0%,
+          rgba(18, 11, 30, 0.34) 24%,
+          rgba(13, 8, 22, 0.52) 72%,
+          transparent 100%
+        );
+    }
+
+    .ajna-nature__inner {
+      position: relative;
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--gutter-x);
+    }
+
+    .ajna-nature__header {
+      position: relative;
+      z-index: 2;
+      text-align: left;
+    }
+
+    .ajna-nature__eyebrow {
+      font-size: clamp(0.68rem, 2.15vw, 0.78rem);
+      font-weight: 300;
+      letter-spacing: var(--tracking-meta);
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: clamp(16px, 2.6dvh, 24px);
+    }
+
+    .ajna-nature__heading {
+      font-size: clamp(2.25rem, 9.2vw, 3.35rem);
+      font-weight: 200;
+      line-height: 1.09;
+      letter-spacing: 0.015em;
+      color: var(--text-primary);
+      max-width: 14ch;
+    }
+
+    /* Декоративный разделитель: две линии и 4-конечный ромб */
+    .ajna-divider {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: clamp(22px, 3.4dvh, 32px) 0 clamp(26px, 4dvh, 36px);
+      max-width: 248px;
+    }
+
+    .ajna-divider__line {
+      flex: 1 1 auto;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        rgba(196, 174, 230, 0.42),
+        rgba(196, 174, 230, 0.14)
+      );
+    }
+
+    .ajna-divider__line--right {
+      background: linear-gradient(
+        90deg,
+        rgba(196, 174, 230, 0.14),
+        rgba(196, 174, 230, 0.42)
+      );
+    }
+
+    .ajna-divider__diamond {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+      display: block;
+    }
+
+    /* Нейронная сеть, смещённая вправо и выходящая за границы */
+    .ajna-neural-stage {
+      position: relative;
+      z-index: 1;
+      width: calc(100% + var(--gutter-x) * 2);
+      margin-left: calc(var(--gutter-x) * -1);
+      margin-top: clamp(-36px, -6dvh, -16px);
+      margin-bottom: clamp(-14px, -2.4dvh, 4px);
+      height: clamp(265px, 44dvh, 360px);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.35s var(--reveal-ease);
+    }
+
+    .ajna-neural-stage.is-neural-visible {
+      opacity: 1;
+    }
+
+    .ajna-neural-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Слои нейросети */
+    .ajna-layer-bg {
+      opacity: 0.56;
+    }
+
+    .ajna-layer-mid .ajna-branch {
+      animation: ajna-branch-pulse var(--pulse-dur, 7.6s) ease-in-out var(--pulse-delay, 0s) infinite;
+    }
+
+    .ajna-neuron-halo {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ajna-halo-pulse var(--halo-dur, 7.2s) ease-in-out var(--halo-delay, 0s) infinite;
+    }
+
+    .ajna-neuron-core {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ajna-core-pulse var(--halo-dur, 7.2s) ease-in-out var(--halo-delay, 0s) infinite;
+    }
+
+    .ajna-neuron-group.is-activated .ajna-neuron-halo {
+      animation: ajna-halo-surge 2.2s var(--reveal-ease) forwards;
+    }
+
+    .ajna-neuron-group.is-activated .ajna-neuron-core {
+      animation: ajna-core-surge 2.2s var(--reveal-ease) forwards;
+    }
+
+    @keyframes ajna-branch-pulse {
+      0%, 100% { opacity: 0.42; }
+      50% { opacity: 0.88; }
+    }
+
+    @keyframes ajna-halo-pulse {
+      0%, 100% {
+        transform: scale(0.95);
+        opacity: 0.68;
+      }
+      50% {
+        transform: scale(1.1);
+        opacity: 0.98;
+      }
+    }
+
+    @keyframes ajna-core-pulse {
+      0%, 100% {
+        transform: scale(0.96);
+        opacity: 0.84;
+      }
+      50% {
+        transform: scale(1.06);
+        opacity: 1;
+      }
+    }
+
+    @keyframes ajna-halo-surge {
+      0% {
+        transform: scale(1);
+        opacity: 0.82;
+      }
+      35% {
+        transform: scale(1.26);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(0.98);
+        opacity: 0.72;
+      }
+    }
+
+    @keyframes ajna-core-surge {
+      0% {
+        transform: scale(1);
+        opacity: 0.9;
+      }
+      35% {
+        transform: scale(1.18);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(0.98);
+        opacity: 0.86;
+      }
+    }
+
+    .ajna-impulse {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Текстовые абзацы */
+    .ajna-nature__copy {
+      position: relative;
+      z-index: 2;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(18px, 2.8dvh, 26px);
+    }
+
+    .ajna-nature__paragraph {
+      font-size: clamp(0.97rem, 3.65vw, 1.08rem);
+      font-weight: 200;
+      line-height: 1.68;
+      color: var(--text-primary);
+      opacity: 0.92;
+    }
+
+    /* Заключительная курсивная фраза */
+    .ajna-nature__quote {
+      position: relative;
+      z-index: 2;
+      text-align: left;
+      margin-top: clamp(32px, 5.2dvh, 48px);
+      font-family: var(--font-editorial-italic);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1.55rem, 6.4vw, 2.15rem);
+      line-height: 1.24;
+      letter-spacing: 0.01em;
+      color: #cbbbe6;
+      white-space: pre-line;
+    }
+
+    /* Нижний разделитель */
+    .ajna-footer-divider {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: clamp(36px, 5.8dvh, 56px);
+      width: 100%;
+    }
+
+    .ajna-footer-divider__line {
+      flex: 1 1 auto;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        rgba(196, 174, 230, 0.04),
+        rgba(196, 174, 230, 0.34)
+      );
+    }
+
+    .ajna-footer-divider__line--right {
+      background: linear-gradient(
+        90deg,
+        rgba(196, 174, 230, 0.34),
+        rgba(196, 174, 230, 0.04)
+      );
+    }
+
+    /* Появление элементов второго блока при прокрутке */
+    .ajna-reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 0.95s var(--reveal-ease),
+        transform 0.95s var(--reveal-ease);
+    }
+
+    .ajna-reveal.is-ajna-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Пауза анимаций второго блока за пределами экрана */
+    .ajna-nature.is-paused .ajna-branch,
+    .ajna-nature.is-paused .ajna-neuron-halo,
+    .ajna-nature.is-paused .ajna-neuron-core {
+      animation-play-state: paused;
+    }
+
+    /* Планшеты и десктопы */
+    @media (min-width: 768px) {
+      .ajna-nature {
+        padding: clamp(92px, 12vh, 148px) 0 clamp(96px, 13vh, 156px);
+      }
+
+      .ajna-neural-stage {
+        width: min(760px, calc(100vw - 48px));
+        margin-left: clamp(-140px, -14vw, -40px);
+        height: 390px;
+        margin-top: -68px;
+        margin-bottom: -24px;
+      }
+    }
+
+    /* =====================================================================
+       ТРЕТИЙ БЛОК: #twin-flames (уникальные имена и бесшовный переход)
+       ===================================================================== */
+    .tf-section {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: clamp(56px, 9dvh, 108px) 0 clamp(72px, 11dvh, 132px);
+      overflow-x: clip;
+      background:
+        radial-gradient(
+          ellipse 90% 42% at 50% 66%,
+          rgba(148, 98, 222, 0.24) 0%,
+          rgba(66, 36, 112, 0.14) 48%,
+          transparent 76%
+        ),
+        linear-gradient(
+          180deg,
+          transparent 0%,
+          rgba(13, 8, 22, 0.34) 24%,
+          rgba(10, 6, 18, 0.56) 76%,
+          transparent 100%
+        );
+    }
+
+    .tf-inner {
+      position: relative;
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--gutter-x);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .tf-brand {
+      font-size: clamp(0.7rem, 2.3vw, 0.82rem);
+      font-weight: 300;
+      letter-spacing: var(--tracking-brand);
+      text-transform: uppercase;
+      color: var(--text-primary);
+      opacity: 0.9;
+      padding-left: var(--tracking-brand);
+      text-align: center;
+      margin-bottom: clamp(18px, 3dvh, 28px);
+    }
+
+    .tf-heading {
+      font-size: clamp(1.92rem, 7.6vw, 2.75rem);
+      font-weight: 200;
+      line-height: 1.18;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+      text-align: center;
+      max-width: 18ch;
+    }
+
+    .tf-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      max-width: 300px;
+      margin: clamp(22px, 3.6dvh, 32px) auto;
+    }
+
+    .tf-divider__line {
+      flex: 1 1 auto;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        rgba(196, 174, 230, 0.06),
+        rgba(196, 174, 230, 0.36)
+      );
+    }
+
+    .tf-divider__line--right {
+      background: linear-gradient(
+        90deg,
+        rgba(196, 174, 230, 0.36),
+        rgba(196, 174, 230, 0.06)
+      );
+    }
+
+    .tf-divider__diamond {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+      display: block;
+    }
+
+    .tf-intro {
+      text-align: center;
+      font-size: clamp(0.95rem, 3.55vw, 1.05rem);
+      font-weight: 200;
+      line-height: 1.66;
+      color: var(--text-primary);
+      opacity: 0.9;
+      max-width: 38ch;
+      margin-bottom: clamp(36px, 5.8dvh, 52px);
+    }
+
+    /* Три смысловых блока */
+    .tf-pillars {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(28px, 4.6dvh, 42px);
+      margin-bottom: clamp(40px, 6.4dvh, 58px);
+    }
+
+    .tf-pillar {
+      display: grid;
+      grid-template-columns: clamp(46px, 12vw, 58px) 1px 1fr;
+      column-gap: clamp(16px, 4.2vw, 24px);
+      align-items: stretch;
+      text-align: left;
+    }
+
+    .tf-pillar__num {
+      font-family: var(--font-editorial-italic);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(2.15rem, 8.2vw, 2.75rem);
+      line-height: 0.92;
+      color: var(--text-primary);
+      opacity: 0;
+      transform: translateY(8px);
+      transition:
+        opacity 0.9s var(--reveal-ease),
+        transform 0.9s var(--reveal-ease);
+      padding-top: 2px;
+    }
+
+    .tf-pillar__rule {
+      width: 1px;
+      background: linear-gradient(
+        180deg,
+        rgba(196, 174, 230, 0.56) 0%,
+        rgba(196, 174, 230, 0.14) 100%
+      );
+      transform-origin: top center;
+      transform: scaleY(0);
+      opacity: 0.4;
+      transition:
+        transform 0.95s var(--reveal-ease) 0.14s,
+        opacity 0.95s var(--reveal-ease) 0.14s;
+    }
+
+    .tf-pillar__body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tf-pillar__title {
+      font-size: clamp(0.78rem, 2.6vw, 0.9rem);
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      opacity: 0;
+      transform: translateY(8px);
+      transition:
+        opacity 0.85s var(--reveal-ease) 0.24s,
+        transform 0.85s var(--reveal-ease) 0.24s;
+    }
+
+    .tf-pillar__text {
+      font-size: clamp(0.93rem, 3.4vw, 1.02rem);
+      font-weight: 200;
+      line-height: 1.62;
+      color: var(--text-primary);
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 0.95s var(--reveal-ease) 0.36s,
+        transform 0.95s var(--reveal-ease) 0.36s;
+    }
+
+    .tf-pillar.is-tf-visible .tf-pillar__num {
+      opacity: 0.94;
+      transform: translateY(0);
+    }
+
+    .tf-pillar.is-tf-visible .tf-pillar__rule {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+
+    .tf-pillar.is-tf-visible .tf-pillar__title {
+      opacity: 0.96;
+      transform: translateY(0);
+    }
+
+    .tf-pillar.is-tf-visible .tf-pillar__text {
+      opacity: 0.88;
+      transform: translateY(0);
+    }
+
+    /* Композиция из двух пересекающихся энергетических сфер */
+    .tf-spheres-stage {
+      position: relative;
+      width: calc(100% + var(--gutter-x) * 2);
+      margin-left: calc(var(--gutter-x) * -1);
+      height: clamp(220px, 38dvh, 290px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1.3s var(--reveal-ease);
+    }
+
+    .tf-spheres-stage.is-spheres-visible {
+      opacity: 1;
+    }
+
+    .tf-spheres-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Лёгкое симметричное сближение сфер при появлении */
+    .tf-sphere-left {
+      transform: translateX(-14px);
+      transition: transform 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tf-sphere-right {
+      transform: translateX(14px);
+      transition: transform 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tf-spheres-stage.is-spheres-visible .tf-sphere-left,
+    .tf-spheres-stage.is-spheres-visible .tf-sphere-right {
+      transform: translateX(0);
+    }
+
+    /* Медленное противоположное вращение внутренних орбит */
+    .tf-orbit-spin-left {
+      transform-origin: 252px 150px;
+      animation: tf-spin-cw 104s linear infinite;
+      will-change: transform;
+    }
+
+    .tf-orbit-spin-right {
+      transform-origin: 388px 150px;
+      animation: tf-spin-ccw 104s linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes tf-spin-cw {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes tf-spin-ccw {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
+    .tf-union-orbit {
+      animation: tf-union-fade var(--tf-fade-dur, 9s) ease-in-out var(--tf-fade-delay, 0s) infinite;
+    }
+
+    @keyframes tf-union-fade {
+      0%, 100% { opacity: 0.32; }
+      50% { opacity: 0.72; }
+    }
+
+    .tf-impulse {
+      opacity: 0;
+    }
+
+    /* Заключительная фраза */
+    .tf-quote {
+      margin-top: clamp(24px, 4dvh, 38px);
+      text-align: center;
+      font-family: var(--font-editorial-italic);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1.38rem, 5.5vw, 1.88rem);
+      line-height: 1.32;
+      color: #cbbbe6;
+      max-width: 28ch;
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 1s var(--reveal-ease),
+        transform 1s var(--reveal-ease);
+    }
+
+    .tf-quote.is-tf-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tf-footer-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      margin-top: clamp(32px, 5dvh, 48px);
+      opacity: 0;
+      transform: translateY(8px);
+      transition:
+        opacity 0.95s var(--reveal-ease),
+        transform 0.95s var(--reveal-ease);
+    }
+
+    .tf-footer-divider.is-tf-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Пауза анимаций за пределами видимой области */
+    .tf-section.is-tf-paused .tf-orbit-spin-left,
+    .tf-section.is-tf-paused .tf-orbit-spin-right,
+    .tf-section.is-tf-paused .tf-union-orbit {
+      animation-play-state: paused;
+    }
+
+    @media (min-width: 768px) {
+      .tf-inner {
+        max-width: 580px;
+      }
+
+      .tf-spheres-stage {
+        width: min(720px, calc(100vw - 48px));
+        height: 310px;
+      }
+    }
+
+    /* =====================================================================
+       ЧЕТВЁРТЫЙ БЛОК: #session-booking (уникальные имена и матовое стекло)
+       ===================================================================== */
+    .sb-section {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: clamp(56px, 9dvh, 108px) 0 clamp(80px, 12dvh, 140px);
+      overflow-x: clip;
+      background:
+        radial-gradient(
+          ellipse 84% 44% at 50% 18%,
+          rgba(148, 98, 224, 0.22) 0%,
+          rgba(62, 34, 106, 0.12) 50%,
+          transparent 76%
+        ),
+        radial-gradient(
+          ellipse 82% 38% at 50% 92%,
+          rgba(142, 92, 214, 0.18) 0%,
+          transparent 74%
+        ),
+        linear-gradient(
+          180deg,
+          transparent 0%,
+          rgba(13, 8, 22, 0.36) 22%,
+          rgba(9, 6, 16, 0.62) 78%,
+          var(--bg-edge) 100%
+        );
+    }
+
+    .sb-inner {
+      position: relative;
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--gutter-x);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .sb-brand {
+      font-size: clamp(0.7rem, 2.3vw, 0.82rem);
+      font-weight: 300;
+      letter-spacing: var(--tracking-brand);
+      text-transform: uppercase;
+      color: var(--text-primary);
+      opacity: 0;
+      transform: translateY(10px);
+      padding-left: var(--tracking-brand);
+      text-align: center;
+      margin-bottom: clamp(22px, 3.6dvh, 34px);
+      transition:
+        opacity 0.95s var(--reveal-ease),
+        transform 0.95s var(--reveal-ease);
+    }
+
+    .sb-brand.is-sb-visible {
+      opacity: 0.92;
+      transform: translateY(0);
+    }
+
+    /* Контейнер карточки + световые потоки */
+    .sb-card-shell {
+      position: relative;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(12px);
+      transition:
+        opacity 1.05s var(--reveal-ease),
+        transform 1.05s var(--reveal-ease);
+    }
+
+    .sb-card-shell.is-sb-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sb-flows {
+      position: absolute;
+      left: calc(var(--gutter-x) * -1);
+      right: calc(var(--gutter-x) * -1);
+      height: 132px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .sb-flows--top {
+      top: -54px;
+    }
+
+    .sb-flows--bottom {
+      bottom: -48px;
+    }
+
+    .sb-flows-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .sb-flow-path {
+      fill: none;
+      stroke-linecap: round;
+    }
+
+    .sb-flow-impulse {
+      opacity: 0;
+    }
+
+    /* Карточка матового стекла */
+    .sb-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      border-radius: 22px;
+      padding: clamp(32px, 6.2vw, 48px) clamp(22px, 5.4vw, 40px) clamp(34px, 6.4vw, 48px);
+      background:
+        radial-gradient(
+          ellipse 90% 34% at 50% 0%,
+          rgba(164, 118, 236, 0.16) 0%,
+          transparent 72%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(28, 19, 44, 0.72) 0%,
+          rgba(16, 11, 27, 0.84) 52%,
+          rgba(13, 9, 22, 0.88) 100%
+        );
+      border: 1px solid rgba(196, 174, 232, 0.34);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        inset 0 0 36px rgba(154, 108, 224, 0.14),
+        inset 0 1px 0 rgba(244, 236, 255, 0.18),
+        0 20px 54px rgba(3, 2, 7, 0.62);
+      animation: sb-card-breathe 10s ease-in-out infinite;
+    }
+
+    @keyframes sb-card-breathe {
+      0%, 100% {
+        border-color: rgba(196, 174, 232, 0.28);
+        box-shadow:
+          inset 0 0 32px rgba(154, 108, 224, 0.12),
+          inset 0 1px 0 rgba(244, 236, 255, 0.14),
+          0 20px 54px rgba(3, 2, 7, 0.62);
+      }
+      50% {
+        border-color: rgba(218, 198, 246, 0.48);
+        box-shadow:
+          inset 0 0 46px rgba(168, 124, 238, 0.22),
+          inset 0 1px 0 rgba(248, 242, 255, 0.24),
+          0 22px 62px rgba(5, 3, 12, 0.72);
+      }
+    }
+
+    .sb-head {
+      text-align: left;
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 0.9s var(--reveal-ease),
+        transform 0.9s var(--reveal-ease);
+    }
+
+    .sb-head.is-sb-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sb-eyebrow {
+      font-size: clamp(0.72rem, 2.2vw, 0.8rem);
+      font-weight: 300;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .sb-title {
+      font-size: clamp(1.65rem, 6.4vw, 2.32rem);
+      font-weight: 200;
+      line-height: 1.16;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .sb-subtitle {
+      font-family: var(--font-editorial-italic);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1.18rem, 4.5vw, 1.48rem);
+      line-height: 1.32;
+      color: #d6c5f0;
+    }
+
+    /* Разделители между разделами внутри карточки */
+    .sb-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: clamp(24px, 4dvh, 34px) auto;
+      max-width: 310px;
+    }
+
+    .sb-divider__line {
+      flex: 1 1 auto;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        rgba(196, 174, 230, 0.08),
+        rgba(196, 174, 230, 0.42)
+      );
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.9s var(--reveal-ease);
+    }
+
+    .sb-divider__line--right {
+      background: linear-gradient(
+        90deg,
+        rgba(196, 174, 230, 0.42),
+        rgba(196, 174, 230, 0.08)
+      );
+      transform-origin: left center;
+    }
+
+    .sb-divider__diamond {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+      opacity: 0;
+      transition: opacity 0.7s var(--reveal-ease) 0.15s;
+    }
+
+    .sb-block.is-sb-visible .sb-divider__line {
+      transform: scaleX(1);
+    }
+
+    .sb-block.is-sb-visible .sb-divider__diamond {
+      opacity: 1;
+    }
+
+    /* Смысловые разделы внутри карточки */
+    .sb-block {
+      text-align: left;
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 0.95s var(--reveal-ease),
+        transform 0.95s var(--reveal-ease);
+    }
+
+    .sb-block.is-sb-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sb-block__heading {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: clamp(0.84rem, 2.75vw, 0.96rem);
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .sb-block__star {
+      flex: 0 0 auto;
+      color: #d9c4f7;
+      line-height: 1.35;
+    }
+
+    .sb-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .sb-list__item {
+      position: relative;
+      padding-left: 24px;
+      font-size: 16px;
+      font-weight: 200;
+      line-height: 1.56;
+      color: var(--text-primary);
+      opacity: 0.92;
+    }
+
+    .sb-list__item::before {
+      content: '◇';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #c8b0eb;
+      font-size: 0.92em;
+      line-height: 1.56;
+    }
+
+    /* Кнопка записи */
+    .sb-cta-wrap {
+      margin-top: clamp(32px, 5dvh, 44px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 0.95s var(--reveal-ease),
+        transform 0.95s var(--reveal-ease);
+    }
+
+    .sb-cta-wrap.is-sb-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sb-cta-button {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 360px;
+      min-height: 58px;
+      padding: 16px 24px;
+      border-radius: 14px;
+      border: 1px solid rgba(224, 206, 250, 0.48);
+      background: linear-gradient(
+        135deg,
+        rgba(116, 72, 184, 0.48) 0%,
+        rgba(64, 38, 112, 0.62) 52%,
+        rgba(104, 64, 168, 0.46) 100%
+      );
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: clamp(0.92rem, 3.3vw, 1.02rem);
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      text-align: center;
+      box-shadow:
+        inset 0 0 22px rgba(214, 188, 255, 0.22),
+        0 0 26px rgba(144, 94, 224, 0.24);
+      animation: sb-cta-glow 7s ease-in-out infinite;
+      transition:
+        transform 0.28s var(--reveal-ease),
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+    }
+
+    .sb-cta-button::after {
+      content: '';
+      position: absolute;
+      top: -20%;
+      left: -65%;
+      width: 48%;
+      height: 140%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(248, 240, 255, 0.24) 50%,
+        transparent 100%
+      );
+      transform: skewX(-22deg);
+      animation: sb-cta-sheen 7.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .sb-cta-button:hover,
+    .sb-cta-button:focus-visible {
+      border-color: rgba(240, 228, 255, 0.72);
+      box-shadow:
+        inset 0 0 28px rgba(226, 204, 255, 0.34),
+        0 0 36px rgba(164, 116, 238, 0.38);
+      outline: none;
+    }
+
+    .sb-cta-button:active {
+      transform: scale(0.98);
+    }
+
+    @keyframes sb-cta-glow {
+      0%, 100% {
+        box-shadow:
+          inset 0 0 20px rgba(210, 182, 252, 0.18),
+          0 0 22px rgba(140, 90, 218, 0.2);
+      }
+      50% {
+        box-shadow:
+          inset 0 0 28px rgba(224, 202, 255, 0.3),
+          0 0 34px rgba(162, 114, 236, 0.36);
+      }
+    }
+
+    @keyframes sb-cta-sheen {
+      0%, 72% {
+        left: -65%;
+        opacity: 0;
+      }
+      84% {
+        opacity: 1;
+      }
+      100% {
+        left: 135%;
+        opacity: 0;
+      }
+    }
+
+    /* Пауза анимаций четвёртого блока за пределами экрана */
+    .sb-section.is-sb-paused .sb-card,
+    .sb-section.is-sb-paused .sb-cta-button,
+    .sb-section.is-sb-paused .sb-cta-button::after {
+      animation-play-state: paused;
+    }
+
+    @media (min-width: 768px) {
+      .sb-inner {
+        max-width: 640px;
+      }
+
+      .sb-card {
+        border-radius: 24px;
+        padding: 48px 46px 50px;
+      }
+    }
+
+    /* Учёт системного отключения анимаций */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .orbit-rotator,
+      .ring-a,
+      .ring-b,
+      .orbit-1,
+      .orbit-2,
+      .orbit-3,
+      .halo-outer,
+      .core-dot,
+      .scroll-line {
+        animation: none;
+      }
+
+      .ajna-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .ajna-neural-stage {
+        opacity: 1;
+        transition: none;
+      }
+
+      .ajna-branch,
+      .ajna-neuron-halo,
+      .ajna-neuron-core,
+      .ajna-impulse {
+        animation: none !important;
+      }
+
+      .ajna-impulse {
+        opacity: 0;
+      }
+
+      .tf-pillar__num,
+      .tf-pillar__rule,
+      .tf-pillar__title,
+      .tf-pillar__text,
+      .tf-quote,
+      .tf-footer-divider,
+      .tf-spheres-stage,
+      .tf-sphere-left,
+      .tf-sphere-right {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .tf-orbit-spin-left,
+      .tf-orbit-spin-right,
+      .tf-union-orbit {
+        animation: none !important;
+      }
+
+      .tf-impulse {
+        opacity: 0;
+      }
+
+      .sb-brand,
+      .sb-card-shell,
+      .sb-head,
+      .sb-block,
+      .sb-cta-wrap,
+      .sb-divider__line,
+      .sb-divider__diamond {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .sb-card,
+      .sb-cta-button,
+      .sb-cta-button::after {
+        animation: none !important;
+      }
+
+      .sb-flow-impulse {
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="hero" aria-label="Первый экран">
+    <div class="hero__inner">
+      <header class="reveal" data-reveal-order="1">
+        <p class="brand">АЛЬФА &amp; ОМЕГА</p>
+      </header>
+
+      <div class="hero__center">
+        <div class="geometry-wrap reveal" data-reveal-order="2" aria-hidden="true">
+          <svg
+            class="geometry-svg"
+            viewBox="0 0 360 360"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <radialGradient id="centerAura" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#c99cff" stop-opacity="0.46" />
+                <stop offset="38%" stop-color="#8c54d8" stop-opacity="0.18" />
+                <stop offset="72%" stop-color="#4e2a84" stop-opacity="0.05" />
+                <stop offset="100%" stop-color="#140c24" stop-opacity="0" />
+              </radialGradient>
+
+              <radialGradient id="pearlCore" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+                <stop offset="55%" stop-color="#f5efff" stop-opacity="0.96" />
+                <stop offset="100%" stop-color="#d8c3ff" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Мягкий рассеянный ореол в центре -->
+            <circle class="halo-outer" cx="180" cy="180" r="108" fill="url(#centerAura)" />
+
+            <!-- Вращающаяся геометрическая структура -->
+            <g class="orbit-rotator">
+              <!-- Концентрические окружности -->
+              <circle
+                class="ring-a"
+                cx="180"
+                cy="180"
+                r="134"
+                stroke="var(--line-lavender-soft)"
+                stroke-width="0.9"
+              />
+              <circle
+                class="ring-b"
+                cx="180"
+                cy="180"
+                r="96"
+                stroke="var(--line-lavender-soft)"
+                stroke-width="0.9"
+              />
+
+              <!-- Пересекающиеся эллиптические орбиты -->
+              <ellipse
+                class="orbit-1"
+                cx="180"
+                cy="180"
+                rx="154"
+                ry="68"
+                transform="rotate(0 180 180)"
+                stroke="var(--line-lavender)"
+                stroke-width="1"
+              />
+              <ellipse
+                class="orbit-2"
+                cx="180"
+                cy="180"
+                rx="154"
+                ry="68"
+                transform="rotate(60 180 180)"
+                stroke="var(--line-lavender)"
+                stroke-width="1"
+              />
+              <ellipse
+                class="orbit-3"
+                cx="180"
+                cy="180"
+                rx="154"
+                ry="68"
+                transform="rotate(120 180 180)"
+                stroke="var(--line-lavender)"
+                stroke-width="1"
+              />
+            </g>
+
+            <!-- Неподвижная жемчужно-белая точка в центре -->
+            <circle class="core-dot" cx="180" cy="180" r="4.6" fill="url(#pearlCore)" />
+          </svg>
+        </div>
+
+        <p class="chakra-label reveal" data-reveal-order="3">06 — ЦЕНТР СОЗНАНИЯ</p>
+
+        <h1 class="title reveal" data-reveal-order="4">Аджна</h1>
+
+        <p class="description reveal" data-reveal-order="5">Исцеляющая квантовая сессия
+на гармонизацию шестой чакры</p>
+
+        <p class="closing reveal" data-reveal-order="6">От ментального шума —
+к пространству ясного сознания.</p>
+      </div>
+
+      <div class="hero__footer">
+        <a class="cta-button reveal" data-reveal-order="7" href="#about-session">О СЕССИИ ↓</a>
+        <span class="scroll-line reveal" data-reveal-order="7" aria-hidden="true"></span>
+      </div>
+    </div>
+  </main>
+
+  <section id="about-session" class="ajna-nature is-paused" aria-labelledby="ajna-heading">
+    <div class="ajna-nature__inner">
+      <div class="ajna-nature__header">
+        <p class="ajna-nature__eyebrow ajna-reveal" data-ajna-order="1">01 — ПРИРОДА АДЖНЫ</p>
+        <h2 id="ajna-heading" class="ajna-nature__heading ajna-reveal" data-ajna-order="2">Архитектура
+сознания</h2>
+
+        <div class="ajna-divider ajna-reveal" data-ajna-order="3" aria-hidden="true">
+          <span class="ajna-divider__line"></span>
+          <svg class="ajna-divider__diamond" viewBox="0 0 16 16" fill="none">
+            <path d="M8 1L9.8 6.2L15 8L9.8 9.8L8 15L6.2 9.8L1 8L6.2 6.2L8 1Z" fill="rgba(216, 198, 242, 0.72)" />
+          </svg>
+          <span class="ajna-divider__line ajna-divider__line--right"></span>
+        </div>
+      </div>
+
+      <div class="ajna-neural-stage ajna-reveal" data-ajna-order="4" aria-hidden="true">
+        <svg
+          class="ajna-neural-svg"
+          viewBox="0 0 640 360"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <filter id="ajnaSoftBlur" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="8" />
+            </filter>
+
+            <filter id="ajnaImpulseGlow" x="-120%" y="-120%" width="340%" height="340%">
+              <feGaussianBlur stdDeviation="3.4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            <radialGradient id="ajnaFieldGlow" cx="68%" cy="52%" r="48%">
+              <stop offset="0%" stop-color="#b98cf0" stop-opacity="0.34" />
+              <stop offset="48%" stop-color="#6e3eb8" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#140c24" stop-opacity="0" />
+            </radialGradient>
+
+            <radialGradient id="ajnaHubHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f3eaff" stop-opacity="0.92" />
+              <stop offset="28%" stop-color="#c396f7" stop-opacity="0.52" />
+              <stop offset="66%" stop-color="#7c47c9" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#261346" stop-opacity="0" />
+            </radialGradient>
+
+            <radialGradient id="ajnaNodeHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#efe5ff" stop-opacity="0.86" />
+              <stop offset="45%" stop-color="#b282eb" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#3c1e6b" stop-opacity="0" />
+            </radialGradient>
+
+            <radialGradient id="ajnaPearlSoma" cx="42%" cy="38%" r="58%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+              <stop offset="52%" stop-color="#e3d2ff" stop-opacity="0.92" />
+              <stop offset="100%" stop-color="#8b59cf" stop-opacity="0.22" />
+            </radialGradient>
+          </defs>
+
+          <!-- Рассеянное свечение в области нейронной сети -->
+          <ellipse cx="445" cy="186" rx="220" ry="155" fill="url(#ajnaFieldGlow)" />
+
+          <!-- Дальний план: размытые связи -->
+          <g class="ajna-layer-bg" filter="url(#ajnaSoftBlur)">
+            <path
+              d="M 670 36 C 585 52, 540 88, 466 174"
+              stroke="rgba(148, 108, 210, 0.34)"
+              stroke-width="3.6"
+              stroke-linecap="round"
+            />
+            <path
+              d="M 248 214 C 190 250, 128 286, 40 330"
+              stroke="rgba(128, 92, 188, 0.28)"
+              stroke-width="3.2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M 466 174 C 542 224, 598 268, 668 318"
+              stroke="rgba(138, 98, 202, 0.32)"
+              stroke-width="3.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M 664 156 C 588 158, 535 164, 466 174"
+              stroke="rgba(144, 104, 208, 0.25)"
+              stroke-width="2.6"
+              stroke-linecap="round"
+            />
+          </g>
+
+          <!-- Средний план: тонкие изогнутые отростки (пути для импульсов) -->
+          <g class="ajna-layer-mid">
+            <path
+              id="ajna-path-1"
+              class="ajna-branch"
+              style="--pulse-dur: 7.4s; --pulse-delay: 0s;"
+              d="M 248 214 C 312 184, 376 146, 466 174"
+              stroke="rgba(202, 178, 238, 0.56)"
+              stroke-width="1.35"
+              stroke-linecap="round"
+            />
+            <path
+              id="ajna-path-2"
+              class="ajna-branch"
+              style="--pulse-dur: 8.8s; --pulse-delay: -2.4s;"
+              d="M 466 174 C 512 114, 558 58, 636 -18"
+              stroke="rgba(212, 190, 244, 0.62)"
+              stroke-width="1.45"
+              stroke-linecap="round"
+            />
+            <path
+              id="ajna-path-3"
+              class="ajna-branch"
+              style="--pulse-dur: 6.8s; --pulse-delay: -1.1s;"
+              d="M 466 174 C 525 186, 566 234, 594 278"
+              stroke="rgba(196, 172, 232, 0.52)"
+              stroke-width="1.25"
+              stroke-linecap="round"
+            />
+            <path
+              id="ajna-path-4"
+              class="ajna-branch"
+              style="--pulse-dur: 9.2s; --pulse-delay: -4.2s;"
+              d="M 466 174 C 414 218, 336 226, 248 214"
+              stroke="rgba(186, 160, 224, 0.44)"
+              stroke-width="1.15"
+              stroke-linecap="round"
+            />
+            <path
+              id="ajna-path-5"
+              class="ajna-branch"
+              style="--pulse-dur: 8.1s; --pulse-delay: -3.1s;"
+              d="M 594 278 C 534 252, 434 218, 356 292"
+              stroke="rgba(176, 148, 218, 0.36)"
+              stroke-width="1"
+              stroke-linecap="round"
+            />
+            <path
+              id="ajna-path-6"
+              class="ajna-branch"
+              style="--pulse-dur: 7.9s; --pulse-delay: -5.3s;"
+              d="M 636 -18 C 608 42, 608 112, 668 168"
+              stroke="rgba(172, 144, 214, 0.34)"
+              stroke-width="0.95"
+              stroke-linecap="round"
+            />
+            <path
+              id="ajna-path-7"
+              class="ajna-branch"
+              style="--pulse-dur: 6.5s; --pulse-delay: -1.8s;"
+              d="M 248 214 C 194 196, 146 158, 92 128"
+              stroke="rgba(176, 148, 218, 0.32)"
+              stroke-width="0.95"
+              stroke-linecap="round"
+            />
+          </g>
+
+          <!-- Передаваемые световые импульсы -->
+          <g class="ajna-impulses" filter="url(#ajnaImpulseGlow)">
+            <circle class="ajna-impulse" data-path="ajna-path-1" data-duration="5600" data-delay="400" r="3.4" fill="#f7f1ff" />
+            <circle class="ajna-impulse" data-path="ajna-path-2" data-duration="6800" data-delay="2100" r="3.8" fill="#efe4ff" />
+            <circle class="ajna-impulse" data-path="ajna-path-3" data-duration="5200" data-delay="3600" r="3.2" fill="#f7f1ff" />
+            <circle class="ajna-impulse" data-path="ajna-path-4" data-duration="6200" data-delay="5200" r="2.9" fill="#e6d6ff" />
+            <circle class="ajna-impulse" data-path="ajna-path-5" data-duration="7400" data-delay="1400" r="2.7" fill="#efe4ff" />
+          </g>
+
+          <!-- Передний план: нейроны с мягкими ореолами -->
+          <g class="ajna-layer-fg">
+            <!-- Малый нейрон слева -->
+            <g class="ajna-neuron-group" data-neuron-id="left" style="--halo-dur: 8.6s; --halo-delay: -1.2s;">
+              <circle class="ajna-neuron-halo" cx="248" cy="214" r="34" fill="url(#ajnaNodeHalo)" />
+              <circle class="ajna-neuron-core" cx="248" cy="214" r="4.6" fill="url(#ajnaPearlSoma)" />
+            </g>
+
+            <!-- Малый нейрон внизу справа -->
+            <g class="ajna-neuron-group" data-neuron-id="bottom" style="--halo-dur: 7.4s; --halo-delay: -3.7s;">
+              <circle class="ajna-neuron-halo" cx="594" cy="278" r="38" fill="url(#ajnaNodeHalo)" />
+              <circle class="ajna-neuron-core" cx="594" cy="278" r="5" fill="url(#ajnaPearlSoma)" />
+            </g>
+
+            <!-- Крупный центральный нейрон правее центра композиции -->
+            <g class="ajna-neuron-group" data-neuron-id="hub" style="--halo-dur: 6.6s; --halo-delay: -0.6s;">
+              <circle class="ajna-neuron-halo" cx="466" cy="174" r="74" fill="url(#ajnaHubHalo)" />
+              <circle class="ajna-neuron-core" cx="466" cy="174" r="9.5" fill="url(#ajnaPearlSoma)" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="ajna-nature__copy">
+        <p class="ajna-nature__paragraph ajna-reveal" data-ajna-order="5">
+          В системе чакр Аджна — шестой энергетический центр, связанный с внутренним видением, интуицией и осознанным восприятием реальности.
+        </p>
+        <p class="ajna-nature__paragraph ajna-reveal" data-ajna-order="6">
+          Раскрытие этого центра символизирует переход от автоматического мышления к позиции внутреннего наблюдателя, позволяя увидеть собственные страхи, убеждения и бессознательные программы.
+        </p>
+        <p class="ajna-nature__paragraph ajna-reveal" data-ajna-order="7">
+          Ты начинаешь различать голос ума и голос Души, постепенно освобождаясь от привычных фильтров восприятия.
+        </p>
+      </div>
+
+      <p class="ajna-nature__quote ajna-reveal" data-ajna-order="8">Видеть глубже. Воспринимать шире.
+Осознавать больше.</p>
+
+      <div class="ajna-footer-divider ajna-reveal" data-ajna-order="9" aria-hidden="true">
+        <span class="ajna-footer-divider__line"></span>
+        <svg class="ajna-divider__diamond" viewBox="0 0 16 16" fill="none">
+          <path d="M8 1L9.8 6.2L15 8L9.8 9.8L8 15L6.2 9.8L1 8L6.2 6.2L8 1Z" fill="rgba(216, 198, 242, 0.72)" />
+        </svg>
+        <span class="ajna-footer-divider__line ajna-footer-divider__line--right"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="twin-flames" class="tf-section is-tf-paused" aria-labelledby="tf-heading">
+    <div class="tf-inner">
+      <p class="tf-brand">АЛЬФА &amp; ОМЕГА</p>
+
+      <h2 id="tf-heading" class="tf-heading">Почему гармонизация Аджны так важна на пути Близнецовых Пламен?</h2>
+
+      <div class="tf-divider" aria-hidden="true">
+        <span class="tf-divider__line"></span>
+        <svg class="tf-divider__diamond" viewBox="0 0 16 16" fill="none">
+          <path d="M8 1L9.8 6.2L15 8L9.8 9.8L8 15L6.2 9.8L1 8L6.2 6.2L8 1Z" fill="rgba(216, 198, 242, 0.72)" />
+        </svg>
+        <span class="tf-divider__line tf-divider__line--right"></span>
+      </div>
+
+      <p class="tf-intro">
+        В концепции Близнецовых Пламен союз выходит за пределы физической близости. Его глубинный смысл — познание Единства и способность воспринимать реальность глазами Души, а не через ограничения Эго.
+      </p>
+
+      <div class="tf-pillars">
+        <article class="tf-pillar">
+          <span class="tf-pillar__num">01</span>
+          <span class="tf-pillar__rule" aria-hidden="true"></span>
+          <div class="tf-pillar__body">
+            <h3 class="tf-pillar__title">РАЗЛИЧЕНИЕ</h3>
+            <p class="tf-pillar__text">Ты перестаёшь интерпретировать поведение Близнеца исключительно через призму своих страхов и прошлого опыта.</p>
+          </div>
+        </article>
+
+        <article class="tf-pillar">
+          <span class="tf-pillar__num">02</span>
+          <span class="tf-pillar__rule" aria-hidden="true"></span>
+          <div class="tf-pillar__body">
+            <h3 class="tf-pillar__title">ВНУТРЕННЕЕ ЗНАНИЕ</h3>
+            <p class="tf-pillar__text">Уходит потребность искать знаки, анализировать каждое событие и получать внешние подтверждения. На смену ментальному беспокойству приходит доверие к своему внутреннему восприятию.</p>
+          </div>
+        </article>
+
+        <article class="tf-pillar">
+          <span class="tf-pillar__num">03</span>
+          <span class="tf-pillar__rule" aria-hidden="true"></span>
+          <div class="tf-pillar__body">
+            <h3 class="tf-pillar__title">СОЗНАНИЕ ЕДИНСТВА</h3>
+            <p class="tf-pillar__text">Ты выходишь за пределы привычного восприятия «Я и Другой». Вместо стремления изменить Близнеца ты направляешь внимание на собственную трансформацию, освобождаясь от установок, поддерживающих разделение.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="tf-spheres-stage" aria-hidden="true">
+        <svg
+          class="tf-spheres-svg"
+          viewBox="0 0 640 300"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <filter id="tfSoftBlur" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="6" />
+            </filter>
+
+            <filter id="tfImpulseGlow" x="-120%" y="-120%" width="340%" height="340%">
+              <feGaussianBlur stdDeviation="2.8" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            <radialGradient id="tfSphereFill" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#c89eff" stop-opacity="0.16" />
+              <stop offset="56%" stop-color="#7c4ac9" stop-opacity="0.08" />
+              <stop offset="100%" stop-color="#190e2d" stop-opacity="0" />
+            </radialGradient>
+
+            <radialGradient id="tfCenterHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#faf5ff" stop-opacity="0.95" />
+              <stop offset="22%" stop-color="#d4b4ff" stop-opacity="0.56" />
+              <stop offset="58%" stop-color="#8b55d8" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#1a0d30" stop-opacity="0" />
+            </radialGradient>
+
+            <radialGradient id="tfNodeGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f7f1ff" stop-opacity="0.9" />
+              <stop offset="45%" stop-color="#ba8ef5" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#3c1f6e" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Объединяющие внешние эллиптические орбиты -->
+          <ellipse
+            class="tf-union-orbit"
+            style="--tf-fade-dur: 11s; --tf-fade-delay: 0s;"
+            cx="320"
+            cy="150"
+            rx="276"
+            ry="66"
+            transform="rotate(-8 320 150)"
+            stroke="rgba(196, 174, 230, 0.28)"
+            stroke-width="0.95"
+          />
+          <ellipse
+            class="tf-union-orbit"
+            style="--tf-fade-dur: 13s; --tf-fade-delay: -4s;"
+            cx="320"
+            cy="150"
+            rx="276"
+            ry="66"
+            transform="rotate(8 320 150)"
+            stroke="rgba(182, 158, 220, 0.22)"
+            stroke-width="0.85"
+          />
+
+          <!-- Соединяющие траектории для световых импульсов -->
+          <path
+            id="tf-path-top"
+            d="M 252 150 C 282 108, 358 108, 388 150"
+            stroke="rgba(216, 198, 242, 0.26)"
+            stroke-width="0.9"
+          />
+          <path
+            id="tf-path-bottom"
+            d="M 388 150 C 358 192, 282 192, 252 150"
+            stroke="rgba(216, 198, 242, 0.26)"
+            stroke-width="0.9"
+          />
+
+          <!-- Левая энергетическая сфера -->
+          <g class="tf-sphere-left">
+            <circle cx="252" cy="150" r="108" fill="url(#tfSphereFill)" />
+            <circle cx="252" cy="150" r="108" stroke="rgba(206, 186, 238, 0.34)" stroke-width="1" />
+            <circle cx="252" cy="150" r="82" stroke="rgba(190, 168, 226, 0.2)" stroke-width="0.8" />
+            <g class="tf-orbit-spin-left">
+              <ellipse cx="252" cy="150" rx="96" ry="38" transform="rotate(24 252 150)" stroke="rgba(212, 194, 242, 0.26)" stroke-width="0.85" />
+              <ellipse cx="252" cy="150" rx="96" ry="38" transform="rotate(-36 252 150)" stroke="rgba(192, 170, 228, 0.18)" stroke-width="0.75" />
+            </g>
+            <circle id="tf-left-halo" cx="252" cy="150" r="24" fill="url(#tfNodeGlow)" />
+            <circle id="tf-left-core" cx="252" cy="150" r="3.2" fill="#f7f2ff" />
+          </g>
+
+          <!-- Правая энергетическая сфера -->
+          <g class="tf-sphere-right">
+            <circle cx="388" cy="150" r="108" fill="url(#tfSphereFill)" />
+            <circle cx="388" cy="150" r="108" stroke="rgba(206, 186, 238, 0.34)" stroke-width="1" />
+            <circle cx="388" cy="150" r="82" stroke="rgba(190, 168, 226, 0.2)" stroke-width="0.8" />
+            <g class="tf-orbit-spin-right">
+              <ellipse cx="388" cy="150" rx="96" ry="38" transform="rotate(-24 388 150)" stroke="rgba(212, 194, 242, 0.26)" stroke-width="0.85" />
+              <ellipse cx="388" cy="150" rx="96" ry="38" transform="rotate(36 388 150)" stroke="rgba(192, 170, 228, 0.18)" stroke-width="0.75" />
+            </g>
+            <circle id="tf-right-halo" cx="388" cy="150" r="24" fill="url(#tfNodeGlow)" />
+            <circle id="tf-right-core" cx="388" cy="150" r="3.2" fill="#f7f2ff" />
+          </g>
+
+          <!-- Общее пространство пересечения: световой ореол и точка Единства -->
+          <line
+            x1="210"
+            y1="150"
+            x2="430"
+            y2="150"
+            stroke="rgba(232, 218, 255, 0.32)"
+            stroke-width="0.8"
+            filter="url(#tfSoftBlur)"
+          />
+          <circle id="tf-union-halo" cx="320" cy="150" r="68" fill="url(#tfCenterHalo)" />
+          <circle id="tf-union-core" cx="320" cy="150" r="5.2" fill="#ffffff" />
+
+          <!-- Световые импульсы вдоль соединяющих траекторий -->
+          <g filter="url(#tfImpulseGlow)">
+            <circle class="tf-impulse" id="tf-imp-1" r="2.8" fill="#f8f3ff" />
+            <circle class="tf-impulse" id="tf-imp-2" r="2.6" fill="#e7d6ff" />
+          </g>
+        </svg>
+      </div>
+
+      <p class="tf-quote">Гармонизация Аджны — это переход от восприятия через призму Эго к осознанию Единства на уровне Души.</p>
+
+      <div class="tf-footer-divider" aria-hidden="true">
+        <span class="tf-divider__line"></span>
+        <svg class="tf-divider__diamond" viewBox="0 0 16 16" fill="none">
+          <path d="M8 1L9.8 6.2L15 8L9.8 9.8L8 15L6.2 9.8L1 8L6.2 6.2L8 1Z" fill="rgba(216, 198, 242, 0.72)" />
+        </svg>
+        <span class="tf-divider__line tf-divider__line--right"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="session-booking" class="sb-section is-sb-paused" aria-labelledby="sb-heading">
+    <div class="sb-inner">
+      <p class="sb-brand">АЛЬФА &amp; ОМЕГА</p>
+
+      <div class="sb-card-shell">
+        <!-- Верхние световые потоки вдоль края карточки -->
+        <div class="sb-flows sb-flows--top" aria-hidden="true">
+          <svg class="sb-flows-svg" viewBox="0 0 640 132" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="sbFlowBlur" x="-30%" y="-40%" width="160%" height="180%">
+                <feGaussianBlur stdDeviation="4.5" />
+              </filter>
+              <filter id="sbPulseBlur" x="-120%" y="-120%" width="340%" height="340%">
+                <feGaussianBlur stdDeviation="3.4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <radialGradient id="sbCrossGlowTop" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f7f1ff" stop-opacity="0.92" />
+                <stop offset="40%" stop-color="#c99eff" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#4e2988" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="sbCrossGlowBottom" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f5eeff" stop-opacity="0.82" />
+                <stop offset="45%" stop-color="#bd8ef7" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#46247c" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <path id="sb-top-path-1" class="sb-flow-path" stroke="rgba(212, 190, 244, 0.42)" stroke-width="1.2" />
+            <path id="sb-top-path-2" class="sb-flow-path" stroke="rgba(186, 158, 228, 0.28)" stroke-width="1" />
+            <path class="sb-flow-path" data-mirror="sb-top-path-1" stroke="rgba(176, 134, 232, 0.24)" stroke-width="3.2" filter="url(#sbFlowBlur)" />
+            <circle id="sb-top-cross" cx="320" cy="64" r="34" fill="url(#sbCrossGlowTop)" />
+
+            <g filter="url(#sbPulseBlur)">
+              <circle class="sb-flow-impulse" id="sb-imp-top-1" r="3.1" fill="#faf5ff" />
+              <circle class="sb-flow-impulse" id="sb-imp-top-2" r="2.7" fill="#e5d4ff" />
+            </g>
+          </svg>
+        </div>
+
+        <article class="sb-card">
+          <div class="sb-head">
+            <p class="sb-eyebrow">МОЯ УСЛУГА</p>
+            <h2 id="sb-heading" class="sb-title">ИСЦЕЛЯЮЩАЯ КВАНТОВАЯ СЕССИЯ</h2>
+            <p class="sb-subtitle">Очищение 6-й чакры / Расширение сознания</p>
+          </div>
+
+          <div class="sb-block">
+            <div class="sb-divider" aria-hidden="true">
+              <span class="sb-divider__line"></span>
+              <svg class="sb-divider__diamond" viewBox="0 0 16 16" fill="none">
+                <path d="M8 1L9.8 6.2L15 8L9.8 9.8L8 15L6.2 9.8L1 8L6.2 6.2L8 1Z" fill="rgba(216, 198, 242, 0.72)" />
+              </svg>
+              <span class="sb-divider__line sb-divider__line--right"></span>
+            </div>
+
+            <h3 class="sb-block__heading">
+              <span class="sb-block__star" aria-hidden="true">✧</span>
+              <span>С КАКИМИ ЗАПРОСАМИ МОЖНО ПРИЙТИ НА СЕССИЮ:</span>
+            </h3>
+            <ul class="sb-list">
+              <li class="sb-list__item">Постоянный поток мыслей, внутренние диалоги и чрезмерный анализ происходящего.</li>
+              <li class="sb-list__item">Страхи, сомнения и отсутствие внутренней ясности.</li>
+              <li class="sb-list__item">Зависимость от чужого мнения и навязанных убеждений.</li>
+              <li class="sb-list__item">Сложности с распознаванием интуиции и голоса Эго.</li>
+              <li class="sb-list__item">Потребность в контроле и тревожность перед будущим.</li>
+              <li class="sb-list__item">Расширение сознания.</li>
+            </ul>
+          </div>
+
+          <div class="sb-block">
+            <div class="sb-divider" aria-hidden="true">
+              <span class="sb-divider__line"></span>
+              <svg class="sb-divider__diamond" viewBox="0 0 16 16" fill="none">
+                <path d="M8 1L9.8 6.2L15 8L9.8 9.8L8 15L6.2 9.8L1 8L6.2 6.2L8 1Z" fill="rgba(216, 198, 242, 0.72)" />
+              </svg>
+              <span class="sb-divider__line sb-divider__line--right"></span>
+            </div>
+
+            <h3 class="sb-block__heading">
+              <span class="sb-block__star" aria-hidden="true">✧</span>
+              <span>С ЧЕМ МЫ РАБОТАЕМ ВО ВРЕМЯ СЕССИИ:</span>
+            </h3>
+            <ul class="sb-list">
+              <li class="sb-list__item">Энергетическое очищение и гармонизация.</li>
+              <li class="sb-list__item">Освобождение от ограничивающих ментальных конструкций, родовых и приобретённых программ.</li>
+              <li class="sb-list__item">Работа с иллюзиями, проекциями и ложными представлениями о реальности.</li>
+              <li class="sb-list__item">Ослабление отождествления с Эго-личностью.</li>
+              <li class="sb-list__item">Раскрытие интуитивного восприятия и внутреннего видения.</li>
+              <li class="sb-list__item">Погружение в пространство чистого сознания через работу с энергией Источника.</li>
+            </ul>
+          </div>
+
+          <div class="sb-block">
+            <div class="sb-divider" aria-hidden="true">
+              <span class="sb-divider__line"></span>
+              <svg class="sb-divider__diamond" viewBox="0 0 16 16" fill="none">
+                <path d="M8 1L9.8 6.2L15 8L9.8 9.8L8 15L6.2 9.8L1 8L6.2 6.2L8 1Z" fill="rgba(216, 198, 242, 0.72)" />
+              </svg>
+              <span class="sb-divider__line sb-divider__line--right"></span>
+            </div>
+
+            <h3 class="sb-block__heading">
+              <span class="sb-block__star" aria-hidden="true">✧</span>
+              <span>ЧТО МОЖЕТ ИЗМЕНИТЬСЯ ПОСЛЕ СЕССИИ:</span>
+            </h3>
+            <ul class="sb-list">
+              <li class="sb-list__item">Восприятие реальности становится более ясным и осознанным.</li>
+              <li class="sb-list__item">Уменьшается интенсивность внутреннего диалога.</li>
+              <li class="sb-list__item">Становится легче распознавать привычные программы ума и выходить из автоматических реакций.</li>
+              <li class="sb-list__item">Углубляется контакт с собой и своей интуицией.</li>
+              <li class="sb-list__item">Появляется больше внутренней свободы, спокойствия и доверия к жизни.</li>
+            </ul>
+          </div>
+
+          <div class="sb-cta-wrap">
+            <a
+              id="sb-booking-link"
+              class="sb-cta-button"
+              href="https://t.me/vldlnaa"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Записаться на сессию ✧</a>
+          </div>
+        </article>
+
+        <!-- Нижние световые потоки вдоль края карточки -->
+        <div class="sb-flows sb-flows--bottom" aria-hidden="true">
+          <svg class="sb-flows-svg" viewBox="0 0 640 132" xmlns="http://www.w3.org/2000/svg">
+            <path id="sb-bottom-path-1" class="sb-flow-path" stroke="rgba(212, 190, 244, 0.38)" stroke-width="1.15" />
+            <path id="sb-bottom-path-2" class="sb-flow-path" stroke="rgba(186, 158, 228, 0.25)" stroke-width="0.95" />
+            <path class="sb-flow-path" data-mirror="sb-bottom-path-1" stroke="rgba(170, 128, 228, 0.22)" stroke-width="3" filter="url(#sbFlowBlur)" />
+            <circle id="sb-bottom-cross" cx="320" cy="68" r="30" fill="url(#sbCrossGlowBottom)" />
+
+            <g filter="url(#sbPulseBlur)">
+              <circle class="sb-flow-impulse" id="sb-imp-bottom-1" r="2.9" fill="#f7f1ff" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const revealElements = Array.from(document.querySelectorAll('.reveal'));
+
+      revealElements.sort(
+        (a, b) => Number(a.dataset.revealOrder || 0) - Number(b.dataset.revealOrder || 0)
+      );
+
+      if (prefersReducedMotion) {
+        revealElements.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const baseDelay = 120;
+        const stepDelay = 150;
+
+        revealElements.forEach((el, index) => {
+          const order = Number(el.dataset.revealOrder || index + 1);
+          const delay = baseDelay + (order - 1) * stepDelay;
+          window.setTimeout(() => {
+            el.classList.add('is-visible');
+          }, delay);
+        });
+      }
+
+      const ctaButton = document.querySelector('.cta-button[href="#about-session"]');
+      const targetSection = document.getElementById('about-session');
+
+      if (ctaButton && targetSection) {
+        ctaButton.addEventListener('click', (event) => {
+          event.preventDefault();
+          targetSection.scrollIntoView({
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            block: 'start'
+          });
+        });
+      }
+
+      /* ===================================================================
+         Управление вторым блоком: проявление, нейросеть и импульсы
+         =================================================================== */
+      const ajnaSection = document.getElementById('about-session');
+      if (ajnaSection) {
+        const ajnaReveals = Array.from(ajnaSection.querySelectorAll('.ajna-reveal'));
+        const ajnaStage = ajnaSection.querySelector('.ajna-neural-stage');
+        const ajnaNeurons = {
+          left: ajnaSection.querySelector('[data-neuron-id="left"]'),
+          hub: ajnaSection.querySelector('[data-neuron-id="hub"]'),
+          bottom: ajnaSection.querySelector('[data-neuron-id="bottom"]')
+        };
+
+        const impulseConfigs = Array.from(ajnaSection.querySelectorAll('.ajna-impulse')).map((el) => {
+          const pathEl = document.getElementById(el.dataset.path || '');
+          const totalLength = pathEl && typeof pathEl.getTotalLength === 'function' ? pathEl.getTotalLength() : 0;
+          const pathId = el.dataset.path || '';
+          const targetNeuron =
+            pathId === 'ajna-path-1' || pathId === 'ajna-path-4'
+              ? ajnaNeurons.hub
+              : pathId === 'ajna-path-3' || pathId === 'ajna-path-5'
+                ? ajnaNeurons.bottom
+                : ajnaNeurons.hub;
+
+          return {
+            el,
+            pathEl,
+            totalLength,
+            duration: Number(el.dataset.duration || 6000),
+            delay: Number(el.dataset.delay || 0),
+            targetNeuron,
+            activatedThisCycle: false
+          };
+        });
+
+        let ajnaIsInView = false;
+        let ajnaRafId = null;
+        let ajnaStartTime = null;
+
+        function triggerNeuronActivation(neuronEl) {
+          if (!neuronEl) return;
+          neuronEl.classList.remove('is-activated');
+          void neuronEl.offsetWidth;
+          neuronEl.classList.add('is-activated');
+          window.setTimeout(() => {
+            neuronEl.classList.remove('is-activated');
+          }, 2300);
+        }
+
+        function stepAjnaImpulses(timestamp) {
+          if (!ajnaIsInView || prefersReducedMotion) {
+            ajnaRafId = null;
+            return;
+          }
+
+          if (ajnaStartTime === null) {
+            ajnaStartTime = timestamp;
+          }
+
+          const elapsed = timestamp - ajnaStartTime;
+
+          impulseConfigs.forEach((item) => {
+            if (!item.pathEl || item.totalLength <= 0) return;
+
+            const cycle = item.duration + 1400;
+            const localTime = (elapsed - item.delay) % cycle;
+
+            if (localTime < 0 || localTime > item.duration) {
+              item.el.style.opacity = '0';
+              item.activatedThisCycle = false;
+              return;
+            }
+
+            const progress = localTime / item.duration;
+            const point = item.pathEl.getPointAtLength(progress * item.totalLength);
+
+            let fade = 1;
+            if (progress < 0.14) {
+              fade = progress / 0.14;
+            } else if (progress > 0.84) {
+              fade = (1 - progress) / 0.16;
+            }
+
+            item.el.setAttribute('cx', point.x.toFixed(1));
+            item.el.setAttribute('cy', point.y.toFixed(1));
+            item.el.style.opacity = (Math.max(0, Math.min(1, fade)) * 0.92).toFixed(2);
+
+            if (progress >= 0.94 && !item.activatedThisCycle) {
+              item.activatedThisCycle = true;
+              triggerNeuronActivation(item.targetNeuron);
+            }
+          });
+
+          ajnaRafId = window.requestAnimationFrame(stepAjnaImpulses);
+        }
+
+        function startAjnaLoop() {
+          ajnaSection.classList.remove('is-paused');
+          if (prefersReducedMotion || ajnaRafId !== null) return;
+          ajnaRafId = window.requestAnimationFrame(stepAjnaImpulses);
+        }
+
+        function stopAjnaLoop() {
+          ajnaSection.classList.add('is-paused');
+          if (ajnaRafId !== null) {
+            window.cancelAnimationFrame(ajnaRafId);
+            ajnaRafId = null;
+          }
+          impulseConfigs.forEach((item) => {
+            item.el.style.opacity = '0';
+          });
+        }
+
+        if (prefersReducedMotion) {
+          ajnaReveals.forEach((el) => el.classList.add('is-ajna-visible'));
+          if (ajnaStage) ajnaStage.classList.add('is-neural-visible');
+          ajnaSection.classList.remove('is-paused');
+        } else if ('IntersectionObserver' in window) {
+          const revealObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  const el = entry.target;
+                  const order = Number(el.dataset.ajnaOrder || 1);
+                  window.setTimeout(() => {
+                    el.classList.add('is-ajna-visible');
+                    if (el.classList.contains('ajna-neural-stage')) {
+                      el.classList.add('is-neural-visible');
+                    }
+                  }, Math.max(0, (order - 1) * 90));
+                  revealObserver.unobserve(el);
+                }
+              });
+            },
+            { threshold: 0.14, rootMargin: '0px 0px -6% 0px' }
+          );
+
+          ajnaReveals.forEach((el) => revealObserver.observe(el));
+
+          const stageObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                ajnaIsInView = entry.isIntersecting;
+                if (ajnaIsInView) {
+                  startAjnaLoop();
+                } else {
+                  stopAjnaLoop();
+                }
+              });
+            },
+            { threshold: 0.05 }
+          );
+
+          stageObserver.observe(ajnaSection);
+        } else {
+          ajnaReveals.forEach((el) => el.classList.add('is-ajna-visible'));
+          if (ajnaStage) ajnaStage.classList.add('is-neural-visible');
+          ajnaIsInView = true;
+          startAjnaLoop();
+        }
+      }
+
+      /* ===================================================================
+         Управление третьим блоком: смысловые пункты и синхронизация сфер
+         =================================================================== */
+      const tfSection = document.getElementById('twin-flames');
+      if (tfSection) {
+        const tfPillars = Array.from(tfSection.querySelectorAll('.tf-pillar'));
+        const tfQuote = tfSection.querySelector('.tf-quote');
+        const tfFooterDivider = tfSection.querySelector('.tf-footer-divider');
+        const tfStage = tfSection.querySelector('.tf-spheres-stage');
+
+        const tfLeftHalo = document.getElementById('tf-left-halo');
+        const tfLeftCore = document.getElementById('tf-left-core');
+        const tfRightHalo = document.getElementById('tf-right-halo');
+        const tfRightCore = document.getElementById('tf-right-core');
+        const tfUnionHalo = document.getElementById('tf-union-halo');
+        const tfUnionCore = document.getElementById('tf-union-core');
+
+        const tfPathTop = document.getElementById('tf-path-top');
+        const tfPathBottom = document.getElementById('tf-path-bottom');
+        const tfImp1 = document.getElementById('tf-imp-1');
+        const tfImp2 = document.getElementById('tf-imp-2');
+        const tfLenTop = tfPathTop && typeof tfPathTop.getTotalLength === 'function' ? tfPathTop.getTotalLength() : 0;
+        const tfLenBottom = tfPathBottom && typeof tfPathBottom.getTotalLength === 'function' ? tfPathBottom.getTotalLength() : 0;
+
+        let tfIsInView = false;
+        let tfRafId = null;
+        let tfStartTime = null;
+
+        function stepTfAnimation(timestamp) {
+          if (!tfIsInView || prefersReducedMotion) {
+            tfRafId = null;
+            return;
+          }
+
+          if (tfStartTime === null) {
+            tfStartTime = timestamp;
+          }
+
+          const elapsedSec = (timestamp - tfStartTime) / 1000;
+          const syncProgress = Math.min(1, elapsedSec / 14);
+          const phaseOffset = (1 - syncProgress) * 1.9;
+          const period = 7.0;
+          const basePhase = (elapsedSec / period) * Math.PI * 2;
+
+          const leftWave = (Math.sin(basePhase) + 1) * 0.5;
+          const rightWave = (Math.sin(basePhase + phaseOffset) + 1) * 0.5;
+          const unionWave = (leftWave + rightWave) * 0.5;
+
+          if (tfLeftHalo && tfLeftCore) {
+            tfLeftHalo.setAttribute('r', (21 + leftWave * 9).toFixed(1));
+            tfLeftHalo.style.opacity = (0.52 + leftWave * 0.36).toFixed(2);
+            tfLeftCore.setAttribute('r', (2.9 + leftWave * 0.9).toFixed(2));
+          }
+
+          if (tfRightHalo && tfRightCore) {
+            tfRightHalo.setAttribute('r', (21 + rightWave * 9).toFixed(1));
+            tfRightHalo.style.opacity = (0.52 + rightWave * 0.36).toFixed(2);
+            tfRightCore.setAttribute('r', (2.9 + rightWave * 0.9).toFixed(2));
+          }
+
+          if (tfUnionHalo && tfUnionCore) {
+            const unionBoost = 0.72 + syncProgress * 0.28;
+            tfUnionHalo.setAttribute('r', (58 + unionWave * 22).toFixed(1));
+            tfUnionHalo.style.opacity = ((0.58 + unionWave * 0.36) * unionBoost).toFixed(2);
+            tfUnionCore.setAttribute('r', (4.4 + unionWave * 1.6).toFixed(2));
+          }
+
+          const impCycle = 7.2;
+          if (tfPathTop && tfImp1 && tfLenTop > 0) {
+            const p1 = (elapsedSec % impCycle) / impCycle;
+            const pt1 = tfPathTop.getPointAtLength(p1 * tfLenTop);
+            const f1 = p1 < 0.15 ? p1 / 0.15 : p1 > 0.85 ? (1 - p1) / 0.15 : 1;
+            tfImp1.setAttribute('cx', pt1.x.toFixed(1));
+            tfImp1.setAttribute('cy', pt1.y.toFixed(1));
+            tfImp1.style.opacity = (f1 * 0.85).toFixed(2);
+          }
+
+          if (tfPathBottom && tfImp2 && tfLenBottom > 0) {
+            const p2 = ((elapsedSec + impCycle * 0.5) % impCycle) / impCycle;
+            const pt2 = tfPathBottom.getPointAtLength(p2 * tfLenBottom);
+            const f2 = p2 < 0.15 ? p2 / 0.15 : p2 > 0.85 ? (1 - p2) / 0.15 : 1;
+            tfImp2.setAttribute('cx', pt2.x.toFixed(1));
+            tfImp2.setAttribute('cy', pt2.y.toFixed(1));
+            tfImp2.style.opacity = (f2 * 0.8).toFixed(2);
+          }
+
+          tfRafId = window.requestAnimationFrame(stepTfAnimation);
+        }
+
+        function startTfLoop() {
+          tfSection.classList.remove('is-tf-paused');
+          if (prefersReducedMotion || tfRafId !== null) return;
+          tfRafId = window.requestAnimationFrame(stepTfAnimation);
+        }
+
+        function stopTfLoop() {
+          tfSection.classList.add('is-tf-paused');
+          if (tfRafId !== null) {
+            window.cancelAnimationFrame(tfRafId);
+            tfRafId = null;
+          }
+          if (tfImp1) tfImp1.style.opacity = '0';
+          if (tfImp2) tfImp2.style.opacity = '0';
+        }
+
+        if (prefersReducedMotion) {
+          tfPillars.forEach((el) => el.classList.add('is-tf-visible'));
+          if (tfQuote) tfQuote.classList.add('is-tf-visible');
+          if (tfFooterDivider) tfFooterDivider.classList.add('is-tf-visible');
+          if (tfStage) tfStage.classList.add('is-spheres-visible');
+          tfSection.classList.remove('is-tf-paused');
+        } else if ('IntersectionObserver' in window) {
+          const tfItemObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-tf-visible');
+                  tfItemObserver.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.2, rootMargin: '0px 0px -6% 0px' }
+          );
+
+          tfPillars.forEach((el) => tfItemObserver.observe(el));
+          if (tfQuote) tfItemObserver.observe(tfQuote);
+          if (tfFooterDivider) tfItemObserver.observe(tfFooterDivider);
+
+          const tfStageObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                tfIsInView = entry.isIntersecting;
+                if (tfIsInView) {
+                  if (tfStage) tfStage.classList.add('is-spheres-visible');
+                  startTfLoop();
+                } else {
+                  stopTfLoop();
+                }
+              });
+            },
+            { threshold: 0.08 }
+          );
+
+          if (tfStage) tfStageObserver.observe(tfStage);
+        } else {
+          tfPillars.forEach((el) => el.classList.add('is-tf-visible'));
+          if (tfQuote) tfQuote.classList.add('is-tf-visible');
+          if (tfFooterDivider) tfFooterDivider.classList.add('is-tf-visible');
+          if (tfStage) tfStage.classList.add('is-spheres-visible');
+          tfIsInView = true;
+          startTfLoop();
+        }
+      }
+
+      /* ===================================================================
+         Управление четвёртым блоком: карточка, потоки Безье и импульсы
+         =================================================================== */
+      const BOOKING_TELEGRAM_URL = 'https://t.me/vldlnaa';
+      const sbSection = document.getElementById('session-booking');
+      if (sbSection) {
+        const sbLink = document.getElementById('sb-booking-link');
+        if (sbLink) {
+          sbLink.setAttribute('href', BOOKING_TELEGRAM_URL);
+        }
+
+        const sbBrand = sbSection.querySelector('.sb-brand');
+        const sbShell = sbSection.querySelector('.sb-card-shell');
+        const sbHead = sbSection.querySelector('.sb-head');
+        const sbBlocks = Array.from(sbSection.querySelectorAll('.sb-block'));
+        const sbCtaWrap = sbSection.querySelector('.sb-cta-wrap');
+
+        const sbTopPath1 = document.getElementById('sb-top-path-1');
+        const sbTopPath2 = document.getElementById('sb-top-path-2');
+        const sbBottomPath1 = document.getElementById('sb-bottom-path-1');
+        const sbBottomPath2 = document.getElementById('sb-bottom-path-2');
+        const sbTopMirror = sbSection.querySelector('[data-mirror="sb-top-path-1"]');
+        const sbBottomMirror = sbSection.querySelector('[data-mirror="sb-bottom-path-1"]');
+
+        const sbTopCross = document.getElementById('sb-top-cross');
+        const sbBottomCross = document.getElementById('sb-bottom-cross');
+        const sbImpTop1 = document.getElementById('sb-imp-top-1');
+        const sbImpTop2 = document.getElementById('sb-imp-top-2');
+        const sbImpBottom1 = document.getElementById('sb-imp-bottom-1');
+
+        function buildFlowPaths(elapsedSec) {
+          const t1 = (elapsedSec / 21) * Math.PI * 2;
+          const t2 = (elapsedSec / 24) * Math.PI * 2 + 1.8;
+
+          const topC1y = 14 + Math.sin(t1) * 7;
+          const topC2y = 106 + Math.cos(t1 * 0.9) * 6;
+          const dTop1 = `M -24 72 C 155 ${topC1y.toFixed(1)}, 240 64, 320 64 C 400 64, 485 ${topC2y.toFixed(1)}, 664 26`;
+          const dTop2 = `M -24 22 C 170 ${topC2y.toFixed(1)}, 250 64, 320 64 C 390 64, 470 ${topC1y.toFixed(1)}, 664 88`;
+
+          const botC1y = 114 + Math.sin(t2) * 6.5;
+          const botC2y = 26 + Math.cos(t2 * 0.95) * 6.5;
+          const dBot1 = `M -24 52 C 165 ${botC1y.toFixed(1)}, 248 68, 320 68 C 392 68, 475 ${botC2y.toFixed(1)}, 664 104`;
+          const dBot2 = `M -24 108 C 175 ${botC2y.toFixed(1)}, 250 68, 320 68 C 390 68, 465 ${botC1y.toFixed(1)}, 664 42`;
+
+          if (sbTopPath1) sbTopPath1.setAttribute('d', dTop1);
+          if (sbTopMirror) sbTopMirror.setAttribute('d', dTop1);
+          if (sbTopPath2) sbTopPath2.setAttribute('d', dTop2);
+
+          if (sbBottomPath1) sbBottomPath1.setAttribute('d', dBot1);
+          if (sbBottomMirror) sbBottomMirror.setAttribute('d', dBot1);
+          if (sbBottomPath2) sbBottomPath2.setAttribute('d', dBot2);
+        }
+
+        buildFlowPaths(0);
+
+        let sbIsInView = false;
+        let sbRafId = null;
+        let sbStartTime = null;
+
+        function stepSbFlows(timestamp) {
+          if (!sbIsInView || prefersReducedMotion) {
+            sbRafId = null;
+            return;
+          }
+
+          if (sbStartTime === null) {
+            sbStartTime = timestamp;
+          }
+
+          const elapsedSec = (timestamp - sbStartTime) / 1000;
+          buildFlowPaths(elapsedSec);
+
+          let topSurge = 0;
+          let bottomSurge = 0;
+
+          if (sbTopPath1 && sbImpTop1) {
+            const len = sbTopPath1.getTotalLength();
+            const p = (elapsedSec % 9.5) / 9.5;
+            const pt = sbTopPath1.getPointAtLength(p * len);
+            const fade = p < 0.14 ? p / 0.14 : p > 0.86 ? (1 - p) / 0.14 : 1;
+            sbImpTop1.setAttribute('cx', pt.x.toFixed(1));
+            sbImpTop1.setAttribute('cy', pt.y.toFixed(1));
+            sbImpTop1.style.opacity = (fade * 0.88).toFixed(2);
+            topSurge = Math.max(topSurge, Math.exp(-Math.pow((p - 0.5) * 9, 2)));
+          }
+
+          if (sbTopPath2 && sbImpTop2) {
+            const len = sbTopPath2.getTotalLength();
+            const p = ((elapsedSec + 4.8) % 11.2) / 11.2;
+            const pt = sbTopPath2.getPointAtLength(p * len);
+            const fade = p < 0.14 ? p / 0.14 : p > 0.86 ? (1 - p) / 0.14 : 1;
+            sbImpTop2.setAttribute('cx', pt.x.toFixed(1));
+            sbImpTop2.setAttribute('cy', pt.y.toFixed(1));
+            sbImpTop2.style.opacity = (fade * 0.78).toFixed(2);
+            topSurge = Math.max(topSurge, Math.exp(-Math.pow((p - 0.5) * 9, 2)) * 0.75);
+          }
+
+          if (sbBottomPath1 && sbImpBottom1) {
+            const len = sbBottomPath1.getTotalLength();
+            const p = ((elapsedSec + 2.2) % 10.4) / 10.4;
+            const pt = sbBottomPath1.getPointAtLength(p * len);
+            const fade = p < 0.14 ? p / 0.14 : p > 0.86 ? (1 - p) / 0.14 : 1;
+            sbImpBottom1.setAttribute('cx', pt.x.toFixed(1));
+            sbImpBottom1.setAttribute('cy', pt.y.toFixed(1));
+            sbImpBottom1.style.opacity = (fade * 0.82).toFixed(2);
+            bottomSurge = Math.exp(-Math.pow((p - 0.5) * 9, 2));
+          }
+
+          if (sbTopCross) {
+            const breath = (Math.sin(elapsedSec * 0.7) + 1) * 0.5;
+            sbTopCross.setAttribute('r', (30 + breath * 8 + topSurge * 12).toFixed(1));
+            sbTopCross.style.opacity = (0.65 + breath * 0.2 + topSurge * 0.25).toFixed(2);
+          }
+
+          if (sbBottomCross) {
+            const breath = (Math.cos(elapsedSec * 0.65) + 1) * 0.5;
+            sbBottomCross.setAttribute('r', (26 + breath * 7 + bottomSurge * 10).toFixed(1));
+            sbBottomCross.style.opacity = (0.58 + breath * 0.2 + bottomSurge * 0.22).toFixed(2);
+          }
+
+          sbRafId = window.requestAnimationFrame(stepSbFlows);
+        }
+
+        function startSbLoop() {
+          sbSection.classList.remove('is-sb-paused');
+          if (prefersReducedMotion || sbRafId !== null) return;
+          sbRafId = window.requestAnimationFrame(stepSbFlows);
+        }
+
+        function stopSbLoop() {
+          sbSection.classList.add('is-sb-paused');
+          if (sbRafId !== null) {
+            window.cancelAnimationFrame(sbRafId);
+            sbRafId = null;
+          }
+          [sbImpTop1, sbImpTop2, sbImpBottom1].forEach((el) => {
+            if (el) el.style.opacity = '0';
+          });
+        }
+
+        if (prefersReducedMotion) {
+          [sbBrand, sbShell, sbHead, ...sbBlocks, sbCtaWrap].forEach((el) => {
+            if (el) el.classList.add('is-sb-visible');
+          });
+          sbSection.classList.remove('is-sb-paused');
+        } else if ('IntersectionObserver' in window) {
+          const sbRevealObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-sb-visible');
+                  sbRevealObserver.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.14, rootMargin: '0px 0px -6% 0px' }
+          );
+
+          [sbBrand, sbShell, sbHead, ...sbBlocks, sbCtaWrap].forEach((el) => {
+            if (el) sbRevealObserver.observe(el);
+          });
+
+          const sbLoopObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                sbIsInView = entry.isIntersecting;
+                if (sbIsInView) {
+                  startSbLoop();
+                } else {
+                  stopSbLoop();
+                }
+              });
+            },
+            { threshold: 0.05 }
+          );
+
+          sbLoopObserver.observe(sbSection);
+        } else {
+          [sbBrand, sbShell, sbHead, ...sbBlocks, sbCtaWrap].forEach((el) => {
+            if (el) el.classList.add('is-sb-visible');
+          });
+          sbIsInView = true;
+          startSbLoop();
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
